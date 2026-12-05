@@ -1,0 +1,216 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --color-canvas: #f0f4f5;
+  --color-rail: #e4ebed;
+  --color-midnight: #073b4c;
+  --color-midnight-deep: #052e3c;
+  --color-mist: #cdd8db;
+  --color-muted: #5b7680;
+  --color-faint: #8aa0a7;
+
+  --color-sea: #06d6a0;
+  --color-sea-hover: #05c493;
+  --color-sea-soft: #dcf8ef;
+  --color-sea-ink: #04785a;
+  --color-marigold: #ffc145;
+  --color-marigold-soft: #fff3d9;
+  --color-marigold-ink: #8a5a00;
+  --color-coral: #f78c6b;
+  --color-coral-soft: #fde6de;
+  --color-coral-ink: #a8431f;
+  --color-cerulean: #118ab2;
+  --color-cerulean-soft: #dcf0f7;
+  --color-cerulean-ink: #0b6584;
+  --color-raspberry: #ef476f;
+  --color-raspberry-soft: #fde4ea;
+  --color-raspberry-ink: #c2224a;
+
+  --radius-card: 16px;
+  --radius-panel: 24px;
+
+  --shadow-card: 0 1px 2px rgb(7 59 76 / 0.04);
+  --shadow-card-hover: 0 18px 40px -18px rgb(7 59 76 / 0.28), 0 2px 8px rgb(7 59 76 / 0.05);
+  --shadow-pop: 0 24px 60px -16px rgb(7 59 76 / 0.35), 0 4px 12px rgb(7 59 76 / 0.08);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --color-stage: #f4f7f8;
+  --color-hairline: #e3eaec;
+
+  --animate-pop-in: pop-in 220ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  --animate-fade-up: fade-up 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-bump: bump 420ms cubic-bezier(0.3, 1.6, 0.5, 1);
+  --animate-shimmer: shimmer 1.4s linear infinite;
+
+  @keyframes pop-in {
+    from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes fade-up {
+    from { opacity: 0.55; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes bump {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.35); }
+    100% { transform: scale(1); }
+  }
+  @keyframes shimmer {
+    from { background-position: -400px 0; }
+    to { background-position: 400px 0; }
+  }
+}
+
+@layer base {
+  html {
+    background: var(--color-canvas);
+    color: var(--color-midnight);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    font-family: var(--font-sans);
+    min-width: 1024px;
+    font-size: 15px;
+    letter-spacing: -0.006em;
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.022em;
+    text-wrap: balance;
+  }
+  ::selection {
+    background: var(--color-sea);
+    color: var(--color-midnight);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-cerulean);
+    outline-offset: 2px;
+  }
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type='number'] {
+    -moz-appearance: textfield;
+  }
+}
+
+@utility container-shop {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1200px;
+  padding-inline: 24px;
+}
+
+/* Numbers (prices, counts, battery): brand sans with tabular figures. */
+@utility num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+/* Identifiers only (order codes, product ids). */
+@utility mono {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  letter-spacing: -0.01em;
+}
+
+@utility skeleton {
+  background: linear-gradient(90deg, #e9eff1 0px, #f5f8f9 120px, #e9eff1 240px);
+  background-size: 800px 100%;
+  animation: var(--animate-shimmer);
+}
+
+/* Scroll reveal: content is visible unless JS marks it as waiting. */
+.reveal[data-state='waiting'] {
+  opacity: 0;
+  transform: translateY(48px) scale(0.985);
+}
+.reveal {
+  transition:
+    opacity 1100ms var(--ease-out),
+    transform 1100ms var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+@keyframes banner-progress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+/* Grid entrance after filtering: transform only, so content is never hidden. */
+@keyframes grid-enter {
+  from { transform: translateY(14px) scale(0.985); }
+  to { transform: none; }
+}
+.grid-enter {
+  animation: grid-enter 650ms var(--ease-out) backwards;
+}
+
+/* Product photo settles in on the detail page (transform only). */
+@keyframes pdp-image {
+  from { transform: scale(1.04); }
+  to { transform: none; }
+}
+.pdp-image img {
+  animation: pdp-image 1100ms var(--ease-out);
+}
+
+/* Chat assistant */
+@keyframes chat-msg {
+  from { transform: translateY(10px) scale(0.97); }
+  to { transform: none; }
+}
+.chat-msg {
+  animation: chat-msg 380ms var(--ease-out);
+  transform-origin: bottom left;
+}
+@keyframes chat-dot {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+.chat-dot {
+  animation: chat-dot 1s ease-in-out infinite;
+}
+
+/* Hero scroll choreography: --p goes 0 → 1 as the hero scrolls away. */
+.hero {
+  --p: 0;
+}
+.hero-frame {
+  transform: scale(calc(1 - var(--p) * 0.07));
+  border-radius: calc(var(--p) * 40px);
+  transform-origin: 50% 0%;
+  will-change: transform;
+}
+.hero-copy {
+  transform: translateY(calc(var(--p) * -90px));
+  opacity: calc(1 - var(--p) * 1.6);
+}
+.hero-media {
+  transform: translateY(calc(var(--p) * 60px)) scale(calc(1 + var(--p) * 0.06));
+}
+.hero-controls {
+  opacity: calc(1 - var(--p) * 3);
+}
+
+/* Scroll-linked word highlight */
+.scroll-word {
+  transition: color 300ms ease;
+}

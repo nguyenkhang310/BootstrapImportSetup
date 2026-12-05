@@ -1,0 +1,10 @@
+{
+  "description": "No user-facing app functionality is specified; the request focuses on bootstrapping an imported project and preparing deployment and preview setup.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

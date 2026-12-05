@@ -1,0 +1,26 @@
+{
+  "categories": [
+    { "slug": "laptop", "name": "Laptop" },
+    { "slug": "dien-thoai", "name": "Điện thoại" },
+    { "slug": "may-tinh-bang", "name": "Máy tính bảng" },
+    { "slug": "phu-kien", "name": "Phụ kiện" }
+  ],
+  "grades": [
+    { "code": "A", "name": "Như mới" },
+    { "code": "B", "name": "Trầy nhẹ" },
+    { "code": "C", "name": "Trầy rõ" },
+    { "code": "Parts", "name": "Lấy linh kiện" }
+  ],
+  "products": [
+    { "id": "d01", "name": "MacBook Air M1", "category": "laptop", "grade": "A", "battery": 92, "price": 14900000, "stock": 4, "image": "images/macbook-air-m1.jpg", "description": "8 GB RAM, 256 GB SSD, màu bạc. Gần như không có vết xước." },
+    { "id": "d02", "name": "Lenovo ThinkPad T14", "category": "laptop", "grade": "B", "battery": 85, "price": 8900000, "stock": 6, "image": "images/thinkpad-t14.jpg", "description": "Core i5, 16 GB RAM, 512 GB SSD. Vài vết xước nhỏ ở nắp." },
+    { "id": "d03", "name": "Dell XPS 13", "category": "laptop", "grade": "C", "battery": 78, "price": 7500000, "stock": 0, "image": "images/dell-xps-13.jpg", "description": "Core i7, 8 GB RAM, 256 GB SSD. Trầy rõ ở cạnh và mặt đáy." },
+    { "id": "d04", "name": "iPhone 13 Pro", "category": "dien-thoai", "grade": "A", "battery": 89, "price": 13500000, "stock": 3, "image": "images/iphone-13-pro.jpg", "description": "128 GB, màu xanh Sierra. Màn hình và khung như mới." },
+    { "id": "d05", "name": "Google Pixel 6", "category": "dien-thoai", "grade": "B", "battery": 84, "price": 4900000, "stock": 8, "image": "images/pixel-6.jpg", "description": "128 GB, màu xanh Seafoam. Vài vết xước nhẹ ở lưng." },
+    { "id": "d06", "name": "Fairphone 4", "category": "dien-thoai", "grade": "Parts", "battery": 61, "price": 1900000, "stock": 2, "image": "images/fairphone-4.jpg", "description": "Màn hình hỏng, bo mạch và camera còn dùng tốt. Bán để lấy linh kiện." },
+    { "id": "d07", "name": "iPad 10.2 inch thế hệ 9", "category": "may-tinh-bang", "grade": "A", "battery": 95, "price": 5900000, "stock": 5, "image": "images/ipad-9th-generation.jpg", "description": "64 GB, Wi-Fi, màu xám. Kèm cáp sạc." },
+    { "id": "d08", "name": "Samsung Galaxy Tab S8 Ultra", "category": "may-tinh-bang", "grade": "B", "battery": 88, "price": 12900000, "stock": 0, "image": "images/galaxy-tab-s8-ultra.jpg", "description": "128 GB, màn hình 14.6 inch, kèm bút S Pen." },
+    { "id": "d09", "name": "Sạc USB-C 20 W", "category": "phu-kien", "grade": "A", "battery": null, "price": 190000, "stock": 30, "image": "images/usb-c-charger-20w.jpg", "description": "Sạc nhanh một cổng USB-C, dùng cho điện thoại và máy tính bảng." },
+    { "id": "d10", "name": "AirPods Pro thế hệ 2", "category": "phu-kien", "grade": "B", "battery": null, "price": 2900000, "stock": 7, "image": "images/airpods-pro.jpg", "description": "Hộp sạc có vài vết xước nhẹ, tai nghe hoạt động tốt." }
+  ]
+}

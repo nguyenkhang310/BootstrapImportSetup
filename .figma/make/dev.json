@@ -1,0 +1,4 @@
+{
+  // Reinstall when dependency metadata changes.
+  "installOn": ["package.json", "frontend/package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml"]
+}
